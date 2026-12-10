@@ -1,0 +1,343 @@
+<UserControl x:Class="Avaliador.Desktop.Views.RelatorioView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:controles="clr-namespace:Avaliador.Desktop.Controles"
+             mc:Ignorable="d"
+             Background="{StaticResource PincelFundo}"
+             UseLayoutRounding="True"
+             TextOptions.TextFormattingMode="Display">
+    <UserControl.Resources>
+
+        <!-- chip de faixa com cor por valor -->
+        <Style x:Key="ChipFaixa" TargetType="Border">
+            <Setter Property="CornerRadius" Value="4"/>
+            <Setter Property="Padding" Value="8,3"/>
+            <Setter Property="Margin" Value="0,0,8,0"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding Faixa}" Value="alta">
+                    <Setter Property="Background" Value="{StaticResource PincelFaixaAlta}"/>
+                </DataTrigger>
+                <DataTrigger Binding="{Binding Faixa}" Value="média">
+                    <Setter Property="Background" Value="{StaticResource PincelFaixaMedia}"/>
+                </DataTrigger>
+                <DataTrigger Binding="{Binding Faixa}" Value="baixa">
+                    <Setter Property="Background" Value="{StaticResource PincelFaixaBaixa}"/>
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+        <Style x:Key="ChipFaixaTexto" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="10.5"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Foreground" Value="{StaticResource PincelTinta}"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+
+        <!-- linha compacta de dominio/faceta: nome + nota -->
+        <Style x:Key="NomeLinha" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="13.5"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="{StaticResource PincelTexto}"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+        <Style x:Key="NotaLinha" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Foreground" Value="{StaticResource PincelTexto}"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+
+        <!-- barra de linha com cor da faixa -->
+        <Style x:Key="BarraFaixa" TargetType="Border">
+            <Setter Property="Background" Value="{StaticResource PincelAcento}"/>
+            <Setter Property="CornerRadius" Value="4"/>
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding Faixa}" Value="alta">
+                    <Setter Property="Background" Value="{StaticResource PincelFaixaAlta}"/>
+                </DataTrigger>
+                <DataTrigger Binding="{Binding Faixa}" Value="média">
+                    <Setter Property="Background" Value="{StaticResource PincelFaixaMedia}"/>
+                </DataTrigger>
+                <DataTrigger Binding="{Binding Faixa}" Value="baixa">
+                    <Setter Property="Background" Value="{StaticResource PincelFaixaBaixa}"/>
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+
+    </UserControl.Resources>
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="36,28,36,32">
+        <StackPanel MaxWidth="1240" HorizontalAlignment="Center">
+
+            <!-- cabecalho -->
+            <Border Width="46" Height="5" CornerRadius="3" Background="{StaticResource PincelAcento}"
+                    HorizontalAlignment="Left" Margin="0,2,0,16"/>
+            <TextBlock Text="Seu relatorio de personalidade" Style="{StaticResource TextoTitulo}"/>
+            <TextBlock Text="{Binding FichaTeste}" Style="{StaticResource TextoSutil}" Margin="0,8,0,0"/>
+
+            <!-- indice de confianca: metadado do teste, por isso fica no cabecalho -->
+            <Grid Margin="0,12,0,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <Border Grid.Column="0" Style="{StaticResource ChipFaixa}">
+                    <TextBlock Style="{StaticResource ChipFaixaTexto}"
+                               Text="Indice de confianca"/>
+                </Border>
+                <Border Grid.Column="1" Style="{StaticResource ChipFaixa}" Background="{StaticResource PincelTrilha}"
+                        Margin="0,0,10,0" Padding="7,3" HorizontalAlignment="Left">
+                    <TextBlock Style="{StaticResource ChipFaixaTexto}" Foreground="{StaticResource PincelAcento}">
+                        <Run Text="{Binding ConfiancaValor, Mode=OneWay}"/><Run Text="/100"/></TextBlock>
+                </Border>
+                <TextBlock Grid.Column="2" Text="{Binding ConfiancaTexto}" Style="{StaticResource TextoSutil}"
+                           VerticalAlignment="Center" Margin="10,0,16,0" LineHeight="15"/>
+                <Grid Grid.Column="3" Width="150" Height="8" VerticalAlignment="Center">
+                    <Border Background="{StaticResource PincelTrilha}" CornerRadius="4"/>
+                    <Border HorizontalAlignment="Left" Background="{StaticResource PincelAcento}" CornerRadius="4" Opacity="0.75">
+                        <Border.Width>
+                            <MultiBinding Converter="{StaticResource PercentagemLargura}">
+                                <Binding Path="ConfiancaValor"/>
+                                <Binding Path="ActualWidth" RelativeSource="{RelativeSource AncestorType=Grid}"/>
+                            </MultiBinding>
+                        </Border.Width>
+                    </Border>
+                </Grid>
+            </Grid>
+
+            <!-- =============================== duas metades =============================== -->
+            <Grid Margin="0,20,0,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="386" MinWidth="330"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- ============ esquerda: O RESULTADO ============ -->
+                <StackPanel Grid.Column="0" Margin="0,0,22,0">
+
+                    <!-- radar -->
+                    <Border Style="{StaticResource CartaoElevado}" Margin="0,0,0,12" Padding="16,14">
+                        <StackPanel>
+                            <TextBlock Text="Os 5 grandes dominios" Style="{StaticResource TextoSecao}" Margin="2,0,0,4"/>
+                            <controles:RadarCincoDominios Pontos="{Binding Radar}"
+                                                                                Width="214" Height="214"
+                                                                                HorizontalAlignment="Center"/>
+                            <TextBlock Text="Escala 0-100; 50 e a media da populacao de referencia."
+                                       Style="{StaticResource TextoSutil}" HorizontalAlignment="Center"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- notas por dominio, lista compacta -->
+                    <Border Style="{StaticResource CartaoElevado}" Margin="0,0,0,12" Padding="18,16">
+                        <StackPanel>
+                            <TextBlock Text="Notas por dominio" Style="{StaticResource TextoSecao}" Margin="2,0,0,14"/>
+                            <ItemsControl ItemsSource="{Binding Dominios}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Margin="0,0,0,6">
+                                            <Grid>
+                                                <TextBlock Text="{Binding Titulo}" Style="{StaticResource NomeLinha}"/>
+                                                <TextBlock Text="{Binding Nota}" Style="{StaticResource NotaLinha}"
+                                                           HorizontalAlignment="Right" Margin="0,0,4,0"/>
+                                            </Grid>
+                                            <Grid Margin="0,4,0,0" Height="6">
+                                                <Border Background="{StaticResource PincelTrilha}" CornerRadius="3"/>
+                                                <Border HorizontalAlignment="Left" Style="{StaticResource BarraFaixa}">
+                                                    <Border.Width>
+                                                        <MultiBinding Converter="{StaticResource PercentagemLargura}">
+                                                            <Binding Path="Nota"/>
+                                                            <Binding Path="ActualWidth" RelativeSource="{RelativeSource AncestorType=Grid}"/>
+                                                        </MultiBinding>
+                                                    </Border.Width>
+                                                </Border>
+                                            </Grid>
+                                            <TextBlock Style="{StaticResource TextoSutil}" Margin="0,4,0,0" FontSize="11">
+                                                <Run Text="{Binding Faixa, Converter={StaticResource Maiusculas}, Mode=OneWay}"/>
+                                                <Run Text=" · percentil ilustrativo "/>
+                                                <Run Text="{Binding Percentil, Mode=OneWay}"/>
+                                            </TextBlock>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </StackPanel>
+                    </Border>
+
+                    </StackPanel>
+
+                <!-- ============ direita: A LEITURA ============ -->
+                <StackPanel Grid.Column="1">
+
+                    <!-- resumo -->
+                    <Border Style="{StaticResource CartaoElevado}" Margin="0,0,0,12" Padding="18,16">
+                        <StackPanel>
+                            <TextBlock Text="A sua leitura em poucas linhas" Style="{StaticResource TextoSecao}" Margin="2,0,0,6"/>
+                            <TextBlock Text="{Binding Resumo}" Style="{StaticResource TextoCorpo}" FontSize="12.5" LineHeight="19"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- leitura dos 5 dominios -->
+                    <Border Style="{StaticResource CartaoElevado}" Margin="0,0,0,12" Padding="18,16">
+                        <StackPanel>
+                            <TextBlock Text="O que cada dominio diz de si" Style="{StaticResource TextoSecao}" Margin="2,0,0,14"/>
+                            <ItemsControl ItemsSource="{Binding Dominios}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Margin="0,0,0,11">
+                                            <Grid>
+                                                <TextBlock Text="{Binding Titulo}" Style="{StaticResource NomeLinha}"/>
+                                                <TextBlock Text="{Binding Nota}" Style="{StaticResource NotaLinha}"
+                                                           HorizontalAlignment="Right" Margin="0,0,4,0"/>
+                                            </Grid>
+                                            <Grid Margin="0,5,0,0" Height="6">
+                                                <Border Background="{StaticResource PincelTrilha}" CornerRadius="3"/>
+                                                <Border HorizontalAlignment="Left" Style="{StaticResource BarraFaixa}">
+                                                    <Border.Width>
+                                                        <MultiBinding Converter="{StaticResource PercentagemLargura}">
+                                                            <Binding Path="Nota"/>
+                                                            <Binding Path="ActualWidth" RelativeSource="{RelativeSource AncestorType=Grid}"/>
+                                                        </MultiBinding>
+                                                    </Border.Width>
+                                                </Border>
+                                            </Grid>
+                                            <TextBlock Text="{Binding Texto}" Style="{StaticResource TextoCorpo}"
+                                                       Margin="0,5,0,0" LineHeight="17" FontSize="12"/>
+                                            <TextBlock Text="{Binding Extra}" Style="{StaticResource TextoSutil}"
+                                                       Margin="0,3,0,0"/>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </StackPanel>
+                    </Border>
+
+                    </StackPanel>
+            </Grid>
+
+            <!-- facetas destaque (largura total, 2 colunas): primeira coisa do detalhe -->
+            <Border Style="{StaticResource CartaoElevado}" Padding="18,16" Margin="0,12,0,0"
+                    Visibility="{Binding TemFacetas, Converter={StaticResource VisivelSeVerdadeiro}}">
+                <StackPanel>
+                    <TextBlock Text="As facetas que mais te definem (as 3 mais altas e as 3 mais baixas de 30)"
+                               Style="{StaticResource TextoSecao}" Margin="2,0,0,10"/>
+                    <ItemsControl ItemsSource="{Binding FacetasDestaque}">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <UniformGrid Columns="2"/>
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Grid Margin="0,0,0,4">
+                                    <TextBlock Text="{Binding Titulo}" Style="{StaticResource NomeLinha}" FontSize="12.5"/>
+                                    <TextBlock HorizontalAlignment="Right" VerticalAlignment="Center">
+                                        <Run Text="{Binding Nota, Mode=OneWay}" FontWeight="Bold" Foreground="{StaticResource PincelTexto}"/>
+                                        <Run Text="/100" Foreground="{StaticResource PincelTextoSutil}"/>
+                                    </TextBlock>
+                                </Grid>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Border>
+
+            <!-- convergencia entre baterias -->
+            <Border Style="{StaticResource Cartao}"
+                    Background="{StaticResource PincelAcentoSuave}" BorderBrush="{StaticResource PincelAcento}"
+                    Margin="0,14,0,0"
+                    Visibility="{Binding TemConvergencia, Converter={StaticResource VisivelSeVerdadeiro}}">
+                <StackPanel>
+                    <TextBlock Text="Convergencia entre as duas baterias" Style="{StaticResource TextoSecao}"/>
+                    <TextBlock Text="{Binding ConvergenciaTexto}" Style="{StaticResource TextoCorpo}" Margin="0,6,0,0"/>
+                </StackPanel>
+            </Border>
+
+            <!-- detalhe completo das facetas (fechado por omissao) -->
+            <TextBlock Text="Detalhe completo por faceta" Style="{StaticResource TextoSecao}" Margin="6,12,0,12"
+                       Visibility="{Binding TemFacetas, Converter={StaticResource VisivelSeVerdadeiro}}"/>
+            <ItemsControl ItemsSource="{Binding Grupos}" Visibility="{Binding TemFacetas, Converter={StaticResource VisivelSeVerdadeiro}}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Expander IsExpanded="False" Margin="0,0,0,10" Background="{StaticResource PincelCartao}">
+                            <Expander.Header>
+                                <TextBlock Text="{Binding Dominio}" FontSize="14" FontWeight="SemiBold"
+                                           Foreground="{StaticResource PincelTexto}"/>
+                            </Expander.Header>
+                            <ItemsControl ItemsSource="{Binding Facetas}" Margin="14,8,0,0">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Margin="0,0,0,14">
+                                            <Grid>
+                                                <TextBlock Text="{Binding Titulo}" FontSize="12.5" FontWeight="SemiBold"
+                                                           Foreground="{StaticResource PincelTexto}" VerticalAlignment="Center"/>
+                                                <TextBlock HorizontalAlignment="Right" VerticalAlignment="Center"
+                                                           Style="{StaticResource TextoSutil}">
+                                                    <Run Text="{Binding Nota, Mode=OneWay}"/>
+                                                    <Run Text="/100"/>
+                                                </TextBlock>
+                                            </Grid>
+                                            <Grid Margin="0,6,0,0" Height="6">
+                                                <Border Background="{StaticResource PincelTrilha}" CornerRadius="3"/>
+                                                <Border HorizontalAlignment="Left" Background="{StaticResource PincelAcento}" CornerRadius="3" Opacity="0.7">
+                                                    <Border.Width>
+                                                        <MultiBinding Converter="{StaticResource PercentagemLargura}">
+                                                            <Binding Path="Nota"/>
+                                                            <Binding Path="ActualWidth" RelativeSource="{RelativeSource AncestorType=Grid}"/>
+                                                        </MultiBinding>
+                                                    </Border.Width>
+                                                </Border>
+                                            </Grid>
+                                            <TextBlock Text="{Binding Texto}" Style="{StaticResource TextoSutil}" Margin="0,6,0,0"/>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                                <ItemsControl.ItemsPanel>
+                                    <ItemsPanelTemplate>
+                                        <StackPanel/>
+                                    </ItemsPanelTemplate>
+                                </ItemsControl.ItemsPanel>
+                            </ItemsControl>
+                        </Expander>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+
+            <!-- metodologia + referencias, lado a lado -->
+            <Grid Margin="0,14,0,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Border Grid.Column="0" Style="{StaticResource Cartao}" Margin="0,0,14,12">
+                    <StackPanel>
+                        <TextBlock Text="Como ler este resultado" Style="{StaticResource TextoSecao}"/>
+                        <TextBlock Text="{Binding AvisoMetodologico}" Style="{StaticResource TextoCorpo}" Margin="0,6,0,0"/>
+                    </StackPanel>
+                </Border>
+                <Border Grid.Column="1" Style="{StaticResource Cartao}">
+                    <StackPanel>
+                        <TextBlock Text="Referencias cientificas" Style="{StaticResource TextoSecao}"/>
+                        <ItemsControl ItemsSource="{Binding Referencias}" Margin="0,8,0,0">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding}" Style="{StaticResource TextoSutil}" Margin="0,0,0,8"/>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <!-- acoes -->
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,10,0,0">
+                <Button Content="Refazer questionario" Style="{StaticResource BotaoContorno}"
+                        Command="{Binding ComandoRecomecar}"/>
+            </StackPanel>
+
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

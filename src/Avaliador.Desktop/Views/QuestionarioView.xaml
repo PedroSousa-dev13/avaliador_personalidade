@@ -1,0 +1,341 @@
+<UserControl x:Class="Avaliador.Desktop.Views.QuestionarioView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d"
+             Background="{StaticResource PincelFundo}"
+             UseLayoutRounding="True"
+             TextOptions.TextFormattingMode="Display"
+             PreviewKeyDown="AoPrecionarTecla">
+    <UserControl.Resources>
+
+        <!-- opcao de resposta (cartao clicavel) -->
+                <Style x:Key="OpcaoResposta" TargetType="ListBoxItem">
+                    <Setter Property="MinHeight" Value="132"/>
+                    <Setter Property="Padding" Value="6,18,6,16"/>
+                    <Setter Property="Margin" Value="0,5,8,5"/>
+                    <Setter Property="Background" Value="{StaticResource PincelCartao}"/>
+                    <Setter Property="BorderBrush" Value="{StaticResource PincelBorda}"/>
+                    <Setter Property="BorderThickness" Value="1.4"/>
+                    <Setter Property="Cursor" Value="Hand"/>
+                    <Setter Property="SnapsToDevicePixels" Value="True"/>
+                    <Setter Property="Template">
+                        <Setter.Value>
+                            <ControlTemplate TargetType="ListBoxItem">
+                                                    <Border x:Name="Fundo"
+                                                            Background="{TemplateBinding Background}"
+                                                            BorderBrush="{TemplateBinding BorderBrush}"
+                                                            BorderThickness="{TemplateBinding BorderThickness}"
+                                                            CornerRadius="8"
+                                                                                            Padding="{TemplateBinding Padding}"
+                                                            SnapsToDevicePixels="True">
+                                                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                    </Border>
+                                <ControlTemplate.Triggers>
+                                                                    <!-- hover: apenas cor e sombra (sem transformacoes: mantem a borda nitida) -->
+                                                                    <Trigger Property="IsMouseOver" Value="True">
+                                                                        <Setter Property="Effect" TargetName="Fundo" Value="{StaticResource SombraSuave}"/>
+                                                                    </Trigger>
+                                                                </ControlTemplate.Triggers>
+                            </ControlTemplate>
+                        </Setter.Value>
+                    </Setter>
+                    <!-- clique explicito: responde sempre, mesmo que o cartao ja esteja
+                         destacado (o ListBox ignora cliques em itens ja selecionados) -->
+                    <EventSetter Event="PreviewMouseLeftButtonDown" Handler="AoClicarOpcao"/>
+                    <Style.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter Property="BorderBrush" Value="{StaticResource PincelPrimaria}"/>
+                        </Trigger>
+                        <Trigger Property="IsSelected" Value="True">
+                            <Setter Property="Background" Value="{StaticResource PincelPrimaria}"/>
+                            <Setter Property="BorderBrush" Value="{StaticResource PincelPrimariaEscura}"/>
+                            <Setter Property="BorderThickness" Value="2"/>
+                        </Trigger>
+                    </Style.Triggers>
+                </Style>
+
+                <!-- chip de tecla de atalho (1..5) -->
+                <Style x:Key="TeclaChip" TargetType="Border">
+                    <Setter Property="Width" Value="26"/>
+                    <Setter Property="Height" Value="26"/>
+                    <Setter Property="CornerRadius" Value="5"/>
+                    <Setter Property="Background" Value="{StaticResource PincelCartao}"/>
+                    <Setter Property="BorderBrush" Value="{StaticResource PincelBorda}"/>
+                    <Setter Property="BorderThickness" Value="1"/>
+                    <Setter Property="Margin" Value="0,0,4,0"/>
+                    <Setter Property="VerticalAlignment" Value="Center"/>
+                </Style>
+                <Style x:Key="TeclaChipTexto" TargetType="TextBlock">
+                    <Setter Property="FontSize" Value="11.5"/>
+                    <Setter Property="FontWeight" Value="SemiBold"/>
+                    <Setter Property="Foreground" Value="{StaticResource PincelTextoSutil}"/>
+                    <Setter Property="HorizontalAlignment" Value="Center"/>
+                    <Setter Property="VerticalAlignment" Value="Center"/>
+                </Style>
+
+                <!-- entrada do cartao da pergunta (reposta a cada pergunta nova) -->
+                <Storyboard x:Key="EntradaPergunta">
+                    <DoubleAnimation Storyboard.TargetProperty="Opacity"
+                                     From="0" To="1" Duration="0:0:0.26"/>
+                    <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)"
+                                     From="16" To="0" Duration="0:0:0.36">
+                        <DoubleAnimation.EasingFunction>
+                            <CubicEase EasingMode="EaseOut"/>
+                        </DoubleAnimation.EasingFunction>
+                    </DoubleAnimation>
+                </Storyboard>
+
+    </UserControl.Resources>
+
+    <Grid x:Name="RaizQuestionario" Margin="36,24,36,28" MaxWidth="1240" HorizontalAlignment="Center">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" MinWidth="420"/>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="330" MinWidth="300"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- coluna do questionario: a linha das opcoes estica para preencher a altura -->
+        <Grid x:Name="ColunaQuestionario" Grid.Column="0" Margin="0,0,28,0" VerticalAlignment="Center">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto" MinHeight="132"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- progresso -->
+            <Grid Grid.Row="0" Margin="0,0,0,18">
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <!-- voltar ao menu: o progresso fica salvo e o menu oferece continuar -->
+                    <Button Content="← Menu"
+                            Style="{StaticResource BotaoFantasma}"
+                            Height="30" Padding="12,4"
+                            FontSize="12.5"
+                            ToolTip="Voltar ao menu (o progresso fica salvo)"
+                            Command="{Binding ComandoVoltarAoMenu}"/>
+                    <Border Style="{StaticResource EtiquetaAcento}">
+                        <TextBlock Style="{StaticResource EtiquetaAcentoTexto}" Text="{Binding NomeBateria}"/>
+                    </Border>
+                    <TextBlock Text="{Binding ProgressoTexto}" Style="{StaticResource TextoSutil}"
+                               VerticalAlignment="Center" Margin="8,0,0,0"/>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                    <!-- confirmacao explicita de que o progresso fica salvo -->
+                    <Border Style="{StaticResource EtiquetaAcento}" Margin="0,0,10,0"
+                            Visibility="{Binding ProgressoGuardado, Converter={StaticResource VisivelSeVerdadeiro}}">
+                        <TextBlock Style="{StaticResource EtiquetaAcentoTexto}" Text="✓ progresso salvo"/>
+                    </Border>
+                    <TextBlock Text="{Binding ProgressoPercentual}" Style="{StaticResource TextoDestaque}"
+                               FontSize="17" VerticalAlignment="Center"/>
+                    <TextBlock Text="% respondido" Style="{StaticResource TextoSutil}"
+                               VerticalAlignment="Center" Margin="7,0,0,0"/>
+                </StackPanel>
+            </Grid>
+            <Grid Grid.Row="1" x:Name="TrilhaProgresso" Margin="0,0,0,24" Height="9">
+                <Border Background="{StaticResource PincelTrilha}" CornerRadius="4.5"/>
+                <Border x:Name="PreenchimentoProgresso" HorizontalAlignment="Left"
+                        Background="{StaticResource PincelPrimaria}" CornerRadius="4.5" Width="0"/>
+            </Grid>
+
+            <!-- pergunta (animacao de entrada a cada pergunta nova) -->
+            <Border Grid.Row="2" x:Name="CartaoPergunta" Style="{StaticResource CartaoElevado}" Padding="26,24" MinHeight="168">
+                <Border.RenderTransform>
+                    <TranslateTransform/>
+                </Border.RenderTransform>
+                <StackPanel VerticalAlignment="Center">
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,14">
+                        <TextBlock Text="{Binding TituloPergunta}" Style="{StaticResource TextoKicker}"/>
+                        <TextBlock Text="·" Style="{StaticResource TextoKicker}" Margin="7,0"/>
+                        <TextBlock Text="{Binding ModuloAtual}" Style="{StaticResource TextoKicker}"/>
+                    </StackPanel>
+                    <TextBlock Text="{Binding TextoPergunta}"
+                               FontSize="23" FontWeight="SemiBold"
+                               Foreground="{StaticResource PincelTexto}"
+                               TextWrapping="Wrap"
+                               LineHeight="33"/>
+                </StackPanel>
+            </Border>
+
+            <!-- escala de resposta -->
+            <Grid Grid.Row="3" Margin="2,6,0,14">
+                <TextBlock Text="O quanto esta frase te descreve?"
+                           Style="{StaticResource TextoSecao}" VerticalAlignment="Center"/>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                    <TextBlock Text="atalhos" Style="{StaticResource TextoSutil}"
+                               VerticalAlignment="Center" Margin="0,0,8,0"/>
+                    <Border Style="{StaticResource TeclaChip}">
+                        <TextBlock Style="{StaticResource TeclaChipTexto}" Text="1"/>
+                    </Border>
+                    <Border Style="{StaticResource TeclaChip}">
+                        <TextBlock Style="{StaticResource TeclaChipTexto}" Text="2"/>
+                    </Border>
+                    <Border Style="{StaticResource TeclaChip}">
+                        <TextBlock Style="{StaticResource TeclaChipTexto}" Text="3"/>
+                    </Border>
+                    <Border Style="{StaticResource TeclaChip}">
+                        <TextBlock Style="{StaticResource TeclaChipTexto}" Text="4"/>
+                    </Border>
+                    <Border Style="{StaticResource TeclaChip}">
+                        <TextBlock Style="{StaticResource TeclaChipTexto}" Text="5"/>
+                    </Border>
+                </StackPanel>
+            </Grid>
+            <ListBox Grid.Row="4" ItemsSource="{Binding OpcoesLikert}"
+                     SelectedItem="{Binding OpcaoSelecionada, Mode=OneWay}"
+                     ItemContainerStyle="{StaticResource OpcaoResposta}"
+                     Background="Transparent" BorderThickness="0"
+                     HorizontalContentAlignment="Stretch"
+                     VerticalContentAlignment="Stretch"
+                     ScrollViewer.CanContentScroll="False"
+                     ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                     ScrollViewer.VerticalScrollBarVisibility="Disabled">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <UniformGrid Columns="5"/>
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <StackPanel>
+                            <TextBlock Text="{Binding Rotulo}"
+                                       FontSize="24" FontWeight="Bold"
+                                       HorizontalAlignment="Center" Margin="0,0,0,6">
+                                <TextBlock.Style>
+                                    <Style TargetType="TextBlock">
+                                        <Setter Property="Foreground" Value="{StaticResource PincelTexto}"/>
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding IsSelected, RelativeSource={RelativeSource AncestorType=ListBoxItem}}" Value="True">
+                                                <Setter Property="Foreground" Value="White"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </TextBlock.Style>
+                            </TextBlock>
+                            <TextBlock Text="{Binding Descricao}"
+                                       FontSize="11.5"
+                                       HorizontalAlignment="Center"
+                                       TextAlignment="Center"
+                                       TextWrapping="Wrap"
+                                       LineHeight="16">
+                                <TextBlock.Style>
+                                    <Style TargetType="TextBlock">
+                                        <Setter Property="Foreground" Value="{StaticResource PincelTextoSutil}"/>
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding IsSelected, RelativeSource={RelativeSource AncestorType=ListBoxItem}}" Value="True">
+                                                <Setter Property="Foreground" Value="#F3E2B4"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </TextBlock.Style>
+                            </TextBlock>
+                        </StackPanel>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ListBox>
+
+            <!-- navegacao -->
+            <Grid Grid.Row="5" Margin="0,30,0,0">
+                <Button Content="← Anterior"
+                        Style="{StaticResource BotaoContorno}"
+                        HorizontalAlignment="Left"
+                        IsEnabled="{Binding TemAnterior}"
+                        Command="{Binding ComandoAnterior}"/>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <TextBlock Text="responda com sinceridade — nao ha respostas certas ou erradas"
+                               Style="{StaticResource TextoSutil}" VerticalAlignment="Center"/>
+                </StackPanel>
+                <Button Content="Proxima →"
+                        Style="{StaticResource BotaoFantasma}"
+                        HorizontalAlignment="Right"
+                        IsEnabled="{Binding EhUltimo, Converter={StaticResource ActivadoSeFalso}}"
+                        Command="{Binding ComandoProxima}"/>
+            </Grid>
+        <!-- dica de rodape -->
+            <Border Grid.Row="6" Style="{StaticResource CartaoElevado}" Margin="0,18,0,0" Padding="18,14"
+                    Background="{StaticResource PincelAcentoSuave}">
+                <StackPanel Orientation="Horizontal">
+                    <Ellipse Width="8" Height="8" Fill="{StaticResource PincelAcento}"
+                             VerticalAlignment="Top" Margin="0,6,12,0"/>
+                    <TextBlock Text="A ordem mistura frases diretas e invertidas de proposito: responder no automatico distorce o resultado. Pode parar a meio — o progresso fica salvo."
+                               Style="{StaticResource TextoCorpo}" FontSize="12.5" LineHeight="19"/>
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <!-- painel de perfil em formacao -->
+        <Border x:Name="PainelLateral" Grid.Column="2" Style="{StaticResource CartaoElevado}" VerticalAlignment="Top" Padding="22,20">
+            <StackPanel>
+                <Border Width="34" Height="4" CornerRadius="2"
+                        Background="{StaticResource PincelAcento}" HorizontalAlignment="Left" Margin="0,2,0,10"/>
+                <TextBlock Text="Perfil em formacao" Style="{StaticResource TextoSecao}" Margin="0,0,0,6"/>
+
+                <!-- estado vazio: limpo, sem nota crua -->
+                <StackPanel Visibility="{Binding PainelVisivel, Converter={StaticResource VisivelSeFalso}}"
+                            Margin="0,10,0,0">
+                    <Ellipse Width="40" Height="40" HorizontalAlignment="Center" Margin="0,8,0,14"
+                             Fill="{StaticResource PincelPrimariaSuave}"/>
+                    <TextBlock Text="{Binding DicaPainel}" Style="{StaticResource TextoSutil}"
+                               TextAlignment="Center" FontSize="12" LineHeight="18"
+                               HorizontalAlignment="Center" MaxWidth="230"/>
+                    <Grid Margin="0,18,0,0" Height="6">
+                        <Border Background="{StaticResource PincelTrilha}" CornerRadius="3"/>
+                        <Border HorizontalAlignment="Left" Background="{StaticResource PincelDesativado}"
+                                CornerRadius="3">
+                            <Border.Width>
+                                <MultiBinding Converter="{StaticResource PercentagemLargura}">
+                                    <Binding Path="Progresso"/>
+                                    <Binding Path="ActualWidth" RelativeSource="{RelativeSource AncestorType=Grid}"/>
+                                </MultiBinding>
+                            </Border.Width>
+                        </Border>
+                    </Grid>
+                </StackPanel>
+
+                <!-- painel com dados -->
+                <StackPanel Visibility="{Binding PainelVisivel, Converter={StaticResource VisivelSeVerdadeiro}}">
+                <ItemsControl ItemsSource="{Binding Painel}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <StackPanel Margin="0,0,0,16">
+                                <Grid Margin="0,0,0,7">
+                                    <TextBlock Text="{Binding NomeExibicao}" FontSize="12.5" FontWeight="SemiBold"
+                                               Foreground="{StaticResource PincelTexto}" TextWrapping="Wrap"
+                                               VerticalAlignment="Center" Margin="0,0,56,0"/>
+                                    <TextBlock HorizontalAlignment="Right" VerticalAlignment="Center"
+                                               Style="{StaticResource TextoSutil}">
+                                        <Run Text="{Binding NotaTexto, Mode=OneWay}"/>
+                                    </TextBlock>
+                                </Grid>
+                                <Grid Height="8" Margin="0,0,0,4">
+                                    <Border Background="{StaticResource PincelTrilha}" CornerRadius="4"/>
+                                    <Border HorizontalAlignment="Left"
+                                            Background="{StaticResource PincelAcento}"
+                                            CornerRadius="4">
+                                        <Border.Width>
+                                            <MultiBinding Converter="{StaticResource PercentagemLargura}">
+                                                <Binding Path="Nota"/>
+                                                <Binding Path="ActualWidth" RelativeSource="{RelativeSource AncestorType=Grid}"/>
+                                            </MultiBinding>
+                                        </Border.Width>
+                                    </Border>
+                                </Grid>
+                                <Border Height="1" Background="{StaticResource PincelBorda}" Margin="0,12,0,0"/>
+                            </StackPanel>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+
+                    <TextBlock Style="{StaticResource TextoSutil}"
+                               TextWrapping="Wrap"
+                               Margin="0,10,0,0"
+                               Text="* Dominios com menos de metade das frases respondidas. O percentil e ilustrativo (media 50)."/>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+    </Grid>
+</UserControl>

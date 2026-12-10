@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Avaliador.Aplicacao/Avaliador.Aplicacao.csproj" />
+    <Project Path="src/Avaliador.Desktop/Avaliador.Desktop.csproj" />
+    <Project Path="src/Avaliador.Dominio/Avaliador.Dominio.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Avaliador.Dominio.Tests/Avaliador.Dominio.Tests.csproj" />
+  </Folder>
+</Solution>

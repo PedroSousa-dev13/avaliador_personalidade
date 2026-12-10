@@ -1,0 +1,1221 @@
+{
+ "$schema": "instrumentos IPIP (dominio publico) - fonte ipip.ori.org",
+ "baterias": [
+  {
+   "id": "Rapido",
+   "nome": "Rápido (IPIP-50)",
+   "instrumento": "IPIP-50",
+   "minutos": 6,
+   "dominios": [
+    "E",
+    "A",
+    "C",
+    "N",
+    "O"
+   ],
+   "facetas": false
+  },
+  {
+   "id": "Completo",
+   "nome": "Completo (IPIP-NEO-120)",
+   "instrumento": "IPIP-NEO-120",
+   "minutos": 15,
+   "dominios": [
+    "N",
+    "E",
+    "O",
+    "A",
+    "C"
+   ],
+   "facetas": true
+  },
+  {
+   "id": "Ambas",
+   "nome": "Completo + Rápido",
+   "instrumento": "IPIP-50 + IPIP-NEO-120",
+   "minutos": 18,
+   "dominios": [
+    "E",
+    "A",
+    "C",
+    "N",
+    "O"
+   ],
+   "facetas": true,
+   "nota": "Itens partilhados sao perguntados uma vez e pontuados nas duas baterias; a convergencia entre as duas medicoes de cada dominio entra no relatorio."
+  }
+ ],
+ "dominios": {
+  "N": {
+   "id": "N",
+   "nome": "Neuroticismo",
+   "nomePt": "Neuroticismo (reatividade emocional)"
+  },
+  "E": {
+   "id": "E",
+   "nome": "Extroversao",
+   "nomePt": "Extroversão"
+  },
+  "O": {
+   "id": "O",
+   "nome": "Abertura",
+   "nomePt": "Abertura a experiências"
+  },
+  "A": {
+   "id": "A",
+   "nome": "Amabilidade",
+   "nomePt": "Amabilidade"
+  },
+  "C": {
+   "id": "C",
+   "nome": "Conscienciosidade",
+   "nomePt": "Conscienciosidade"
+  }
+ },
+ "instrumentos": [
+  {
+   "id": "IPIP-NEO-120",
+   "nome": "IPIP-NEO-120",
+   "referencia": "Johnson, J. A. (2014). Measuring thirty facets of the Five Factor Model with a 120-item public domain inventory: Development of the IPIP-NEO-120. Journal of Research in Personality, 51, 78-89. ipip.ori.org",
+   "facetaDe": [
+    {
+     "dominio": "N",
+     "faceta": "N1",
+     "nome": "Ansiedade",
+     "alpha": 0.78,
+     "itens": [
+      {
+       "texto": "Worry about things",
+       "chave": "+",
+       "textoPt": "Preocupo-me com as coisas."
+      },
+      {
+       "texto": "Fear for the worst",
+       "chave": "+",
+       "textoPt": "Temo o pior."
+      },
+      {
+       "texto": "Am afraid of many things",
+       "chave": "+",
+       "textoPt": "Tenho medo de muitas coisas."
+      },
+      {
+       "texto": "Get stressed out easily",
+       "chave": "+",
+       "textoPt": "Stresso-me com facilidade."
+      }
+     ]
+    },
+    {
+     "dominio": "N",
+     "faceta": "N2",
+     "nome": "Raiva",
+     "alpha": 0.87,
+     "itens": [
+      {
+       "texto": "Get angry easily",
+       "chave": "+",
+       "textoPt": "Irrito-me com facilidade."
+      },
+      {
+       "texto": "Get irritated easily",
+       "chave": "+",
+       "textoPt": "Fico irritado com facilidade."
+      },
+      {
+       "texto": "Lose my temper",
+       "chave": "+",
+       "textoPt": "Perco a cabeça."
+      },
+      {
+       "texto": "Am not easily annoyed",
+       "chave": "-",
+       "textoPt": "Não me incomodo com facilidade."
+      }
+     ]
+    },
+    {
+     "dominio": "N",
+     "faceta": "N3",
+     "nome": "Depressão",
+     "alpha": 0.85,
+     "itens": [
+      {
+       "texto": "Often feel blue",
+       "chave": "+",
+       "textoPt": "Sinto-me frequentemente em baixo."
+      },
+      {
+       "texto": "Dislike myself",
+       "chave": "+",
+       "textoPt": "Não gosto de mim próprio."
+      },
+      {
+       "texto": "Am often down in the dumps",
+       "chave": "+",
+       "textoPt": "Estou frequentemente desanimado."
+      },
+      {
+       "texto": "Feel comfortable with myself",
+       "chave": "-",
+       "textoPt": "Sinto-me confortável comigo mesmo."
+      }
+     ]
+    },
+    {
+     "dominio": "N",
+     "faceta": "N4",
+     "nome": "Autoconsciência",
+     "alpha": 0.7,
+     "itens": [
+      {
+       "texto": "Find it difficult to approach others",
+       "chave": "+",
+       "textoPt": "Acho difícil aproximar-me dos outros."
+      },
+      {
+       "texto": "Am afraid to draw attention to myself",
+       "chave": "+",
+       "textoPt": "Tenho medo de chamar a atenção para mim."
+      },
+      {
+       "texto": "Only feel comfortable with friends",
+       "chave": "+",
+       "textoPt": "Só me sinto confortável com amigos."
+      },
+      {
+       "texto": "Am not bothered by difficult social situations",
+       "chave": "-",
+       "textoPt": "Não me deixam perturbado situações sociais difíceis."
+      }
+     ]
+    },
+    {
+     "dominio": "N",
+     "faceta": "N5",
+     "nome": "Imoderação",
+     "alpha": 0.69,
+     "itens": [
+      {
+       "texto": "Go on binges",
+       "chave": "+",
+       "textoPt": "Tenho excessos."
+      },
+      {
+       "texto": "Rarely overindulge",
+       "chave": "-",
+       "textoPt": "Raramente me excedo."
+      },
+      {
+       "texto": "Easily resist temptations",
+       "chave": "-",
+       "textoPt": "Resisto facilmente às tentações."
+      },
+      {
+       "texto": "Am able to control my cravings",
+       "chave": "-",
+       "textoPt": "Consigo controlar os meus desejos."
+      }
+     ]
+    },
+    {
+     "dominio": "N",
+     "faceta": "N6",
+     "nome": "Vulnerabilidade",
+     "alpha": 0.76,
+     "itens": [
+      {
+       "texto": "Panic easily",
+       "chave": "+",
+       "textoPt": "Entro em pânico com facilidade."
+      },
+      {
+       "texto": "Become overwhelmed by events",
+       "chave": "+",
+       "textoPt": "Fico sobrecarregado com os acontecimentos."
+      },
+      {
+       "texto": "Feel that I'm unable to deal with things",
+       "chave": "+",
+       "textoPt": "Sinto que não dou conta das situações."
+      },
+      {
+       "texto": "Remain calm under pressure",
+       "chave": "-",
+       "textoPt": "Consigo manter a calma sob pressão."
+      }
+     ]
+    },
+    {
+     "dominio": "E",
+     "faceta": "E1",
+     "nome": "Simpatia",
+     "alpha": 0.81,
+     "itens": [
+      {
+       "texto": "Make friends easily",
+       "chave": "+",
+       "textoPt": "Faço amigos com facilidade."
+      },
+      {
+       "texto": "Feel comfortable around people",
+       "chave": "+",
+       "textoPt": "Sinto-me confortável no meio das pessoas."
+      },
+      {
+       "texto": "Avoid contacts with others",
+       "chave": "-",
+       "textoPt": "Evito contactos com os outros."
+      },
+      {
+       "texto": "Keep others at a distance",
+       "chave": "-",
+       "textoPt": "Mantenho os outros à distância."
+      }
+     ]
+    },
+    {
+     "dominio": "E",
+     "faceta": "E2",
+     "nome": "Gregariedade",
+     "alpha": 0.79,
+     "itens": [
+      {
+       "texto": "Love large parties",
+       "chave": "+",
+       "textoPt": "Adoro festas grandes."
+      },
+      {
+       "texto": "Talk to a lot of different people at parties",
+       "chave": "+",
+       "textoPt": "Falo com muitas pessoas diferentes nas festas."
+      },
+      {
+       "texto": "Prefer to be alone",
+       "chave": "-",
+       "textoPt": "Prefiro estar sozinho."
+      },
+      {
+       "texto": "Avoid crowds",
+       "chave": "-",
+       "textoPt": "Evito multidões."
+      }
+     ]
+    },
+    {
+     "dominio": "E",
+     "faceta": "E3",
+     "nome": "Assertividade",
+     "alpha": 0.85,
+     "itens": [
+      {
+       "texto": "Take charge",
+       "chave": "+",
+       "textoPt": "Assumo o comando."
+      },
+      {
+       "texto": "Try to lead others",
+       "chave": "+",
+       "textoPt": "Tento liderar os outros."
+      },
+      {
+       "texto": "Take control of things",
+       "chave": "+",
+       "textoPt": "Tomo o controlo das situações."
+      },
+      {
+       "texto": "Wait for others to lead the way",
+       "chave": "-",
+       "textoPt": "Espero que outros tomem a liderança."
+      }
+     ]
+    },
+    {
+     "dominio": "E",
+     "faceta": "E4",
+     "nome": "Nível de atividade",
+     "alpha": 0.69,
+     "itens": [
+      {
+       "texto": "Am always busy",
+       "chave": "+",
+       "textoPt": "Estou sempre ocupado."
+      },
+      {
+       "texto": "Am always on the go",
+       "chave": "+",
+       "textoPt": "Estou sempre em movimento."
+      },
+      {
+       "texto": "Do a lot in my spare time",
+       "chave": "+",
+       "textoPt": "Faço muita coisa no meu tempo livre."
+      },
+      {
+       "texto": "Like to take it easy",
+       "chave": "-",
+       "textoPt": "Gosto de levar as coisas com calma."
+      }
+     ]
+    },
+    {
+     "dominio": "E",
+     "faceta": "E5",
+     "nome": "Busca de excitação",
+     "alpha": 0.73,
+     "itens": [
+      {
+       "texto": "Love excitement",
+       "chave": "+",
+       "textoPt": "Adoro excitação."
+      },
+      {
+       "texto": "Seek adventure",
+       "chave": "+",
+       "textoPt": "Procuro aventura."
+      },
+      {
+       "texto": "Enjoy being reckless",
+       "chave": "+",
+       "textoPt": "Gosto de ser imprudente."
+      },
+      {
+       "texto": "Act wild and crazy",
+       "chave": "+",
+       "textoPt": "Ajo de forma selvagem e louca."
+      }
+     ]
+    },
+    {
+     "dominio": "E",
+     "faceta": "E6",
+     "nome": "Alegria",
+     "alpha": 0.79,
+     "itens": [
+      {
+       "texto": "Radiate joy",
+       "chave": "+",
+       "textoPt": "Irradio alegria."
+      },
+      {
+       "texto": "Have a lot of fun",
+       "chave": "+",
+       "textoPt": "Divirto-me muito."
+      },
+      {
+       "texto": "Love life",
+       "chave": "+",
+       "textoPt": "Amo a vida."
+      },
+      {
+       "texto": "Look at the bright side of life",
+       "chave": "+",
+       "textoPt": "Vejo o lado positivo da vida."
+      }
+     ]
+    },
+    {
+     "dominio": "O",
+     "faceta": "O1",
+     "nome": "Imaginação",
+     "alpha": 0.74,
+     "itens": [
+      {
+       "texto": "Have a vivid imagination",
+       "chave": "+",
+       "textoPt": "Tenho imaginação vívida."
+      },
+      {
+       "texto": "Enjoy wild flights of fantasy",
+       "chave": "+",
+       "textoPt": "Gosto de devaneios intensos."
+      },
+      {
+       "texto": "Love to daydream",
+       "chave": "+",
+       "textoPt": "Adoro sonhar acordado."
+      },
+      {
+       "texto": "Like to get lost in thought",
+       "chave": "+",
+       "textoPt": "Gosto de me perder nos meus pensamentos."
+      }
+     ]
+    },
+    {
+     "dominio": "O",
+     "faceta": "O2",
+     "nome": "Interesses artísticos",
+     "alpha": 0.64,
+     "itens": [
+      {
+       "texto": "Believe in the importance of art",
+       "chave": "+",
+       "textoPt": "Acredito na importância da arte."
+      },
+      {
+       "texto": "See beauty in things that others might not notice",
+       "chave": "+",
+       "textoPt": "Vejo beleza em coisas que outros podem não notar."
+      },
+      {
+       "texto": "Do not like poetry",
+       "chave": "-",
+       "textoPt": "Não gosto de poesia."
+      },
+      {
+       "texto": "Do not enjoy going to art museums",
+       "chave": "-",
+       "textoPt": "Não gosto de ir a museus de arte."
+      }
+     ]
+    },
+    {
+     "dominio": "O",
+     "faceta": "O3",
+     "nome": "Emocionalidade",
+     "alpha": 0.65,
+     "itens": [
+      {
+       "texto": "Experience my emotions intensely",
+       "chave": "+",
+       "textoPt": "Vivo as minhas emoções de forma intensa."
+      },
+      {
+       "texto": "Feel others' emotions",
+       "chave": "+",
+       "textoPt": "Sinto as emoções dos outros."
+      },
+      {
+       "texto": "Rarely notice my emotional reactions",
+       "chave": "-",
+       "textoPt": "Raramente reparo nas minhas reações emocionais."
+      },
+      {
+       "texto": "Don't understand people who get emotional",
+       "chave": "-",
+       "textoPt": "Não entendo as pessoas que se emocionam."
+      }
+     ]
+    },
+    {
+     "dominio": "O",
+     "faceta": "O4",
+     "nome": "Aventurosidade",
+     "alpha": 0.7,
+     "itens": [
+      {
+       "texto": "Prefer variety to routine",
+       "chave": "+",
+       "textoPt": "Prefiro variedade à rotina."
+      },
+      {
+       "texto": "Prefer to stick with things that I know",
+       "chave": "-",
+       "textoPt": "Prefiro manter-me no que já conheço."
+      },
+      {
+       "texto": "Dislike changes",
+       "chave": "-",
+       "textoPt": "Não gosto de mudanças."
+      },
+      {
+       "texto": "Am attached to conventional ways",
+       "chave": "-",
+       "textoPt": "Sou apegado às formas convencionais."
+      }
+     ]
+    },
+    {
+     "dominio": "O",
+     "faceta": "O5",
+     "nome": "Intelecto",
+     "alpha": 0.73,
+     "itens": [
+      {
+       "texto": "Love to read challenging material",
+       "chave": "+",
+       "textoPt": "Adoro ler material desafiante."
+      },
+      {
+       "texto": "Avoid philosophical discussions",
+       "chave": "-",
+       "textoPt": "Evito discussões filosóficas."
+      },
+      {
+       "texto": "Have difficulty understanding abstract ideas",
+       "chave": "-",
+       "textoPt": "Tenho dificuldade em compreender ideias abstratas."
+      },
+      {
+       "texto": "Am not interested in theoretical discussions",
+       "chave": "-",
+       "textoPt": "Não me interesso por discussões teóricas."
+      }
+     ]
+    },
+    {
+     "dominio": "O",
+     "faceta": "O6",
+     "nome": "Liberalismo",
+     "alpha": 0.63,
+     "itens": [
+      {
+       "texto": "Tend to vote for liberal political candidates",
+       "chave": "+",
+       "textoPt": "Tendo a votar em candidatos políticos liberais."
+      },
+      {
+       "texto": "Believe that there is no absolute right and wrong",
+       "chave": "+",
+       "textoPt": "Acredito que não existe certo e errado absolutos."
+      },
+      {
+       "texto": "Tend to vote for conservative political candidates",
+       "chave": "-",
+       "textoPt": "Tendo a votar em candidatos políticos conservadores."
+      },
+      {
+       "texto": "Believe that we should be tough on crime",
+       "chave": "-",
+       "textoPt": "Acredito que devemos ser duros com o crime."
+      }
+     ]
+    },
+    {
+     "dominio": "A",
+     "faceta": "A1",
+     "nome": "Confiança",
+     "alpha": 0.85,
+     "itens": [
+      {
+       "texto": "Trust others",
+       "chave": "+",
+       "textoPt": "Confio nos outros."
+      },
+      {
+       "texto": "Believe that others have good intentions",
+       "chave": "+",
+       "textoPt": "Acredito que os outros têm boas intenções."
+      },
+      {
+       "texto": "Trust what people say",
+       "chave": "+",
+       "textoPt": "Confio no que as pessoas dizem."
+      },
+      {
+       "texto": "Distrust people",
+       "chave": "-",
+       "textoPt": "Desconfio das pessoas."
+      }
+     ]
+    },
+    {
+     "dominio": "A",
+     "faceta": "A2",
+     "nome": "Moralidade",
+     "alpha": 0.74,
+     "itens": [
+      {
+       "texto": "Use others for my own ends",
+       "chave": "-",
+       "textoPt": "Uso os outros para os meus próprios fins."
+      },
+      {
+       "texto": "Cheat to get ahead",
+       "chave": "-",
+       "textoPt": "Trapaceio para avançar."
+      },
+      {
+       "texto": "Take advantage of others",
+       "chave": "-",
+       "textoPt": "Aproveito-me dos outros."
+      },
+      {
+       "texto": "Obstruct others' plans",
+       "chave": "-",
+       "textoPt": "Atrapalho os planos dos outros."
+      }
+     ]
+    },
+    {
+     "dominio": "A",
+     "faceta": "A3",
+     "nome": "Altruísmo",
+     "alpha": 0.73,
+     "itens": [
+      {
+       "texto": "Am concerned about others",
+       "chave": "+",
+       "textoPt": "Preocupo-me com os outros."
+      },
+      {
+       "texto": "Love to help others",
+       "chave": "+",
+       "textoPt": "Adoro ajudar os outros."
+      },
+      {
+       "texto": "Am indifferent to the feelings of others",
+       "chave": "-",
+       "textoPt": "Sou indiferente aos sentimentos dos outros."
+      },
+      {
+       "texto": "Take no time for others",
+       "chave": "-",
+       "textoPt": "Não tenho tempo para os outros."
+      }
+     ]
+    },
+    {
+     "dominio": "A",
+     "faceta": "A4",
+     "nome": "Cooperação",
+     "alpha": 0.71,
+     "itens": [
+      {
+       "texto": "Love a good fight",
+       "chave": "-",
+       "textoPt": "Adoro uma boa discussão."
+      },
+      {
+       "texto": "Yell at people",
+       "chave": "-",
+       "textoPt": "Grito com as pessoas."
+      },
+      {
+       "texto": "Insult people",
+       "chave": "-",
+       "textoPt": "Insulto as pessoas."
+      },
+      {
+       "texto": "Get back at others",
+       "chave": "-",
+       "textoPt": "Vingo-me dos outros."
+      }
+     ]
+    },
+    {
+     "dominio": "A",
+     "faceta": "A5",
+     "nome": "Modéstia",
+     "alpha": 0.73,
+     "itens": [
+      {
+       "texto": "Believe that I am better than others",
+       "chave": "-",
+       "textoPt": "Acredito que sou melhor do que os outros."
+      },
+      {
+       "texto": "Think highly of myself",
+       "chave": "-",
+       "textoPt": "Penso muito bem de mim mesmo."
+      },
+      {
+       "texto": "Have a high opinion of myself",
+       "chave": "-",
+       "textoPt": "Tenho uma alta opinião de mim mesmo."
+      },
+      {
+       "texto": "Boast about my virtues",
+       "chave": "-",
+       "textoPt": "Gabo as minhas virtudes."
+      }
+     ]
+    },
+    {
+     "dominio": "A",
+     "faceta": "A6",
+     "nome": "Simpatia",
+     "alpha": 0.72,
+     "itens": [
+      {
+       "texto": "Sympathize with the homeless",
+       "chave": "+",
+       "textoPt": "Solidarizo-me com os sem-abrigo."
+      },
+      {
+       "texto": "Feel sympathy for those who are worse off than myself",
+       "chave": "+",
+       "textoPt": "Sinto simpatia por quem está pior do que eu."
+      },
+      {
+       "texto": "Am not interested in other people's problems",
+       "chave": "-",
+       "textoPt": "Não me interesso pelos problemas dos outros."
+      },
+      {
+       "texto": "Try not to think about the needy",
+       "chave": "-",
+       "textoPt": "Tento não pensar nos mais carenciados."
+      }
+     ]
+    },
+    {
+     "dominio": "C",
+     "faceta": "C1",
+     "nome": "Autoeficácia",
+     "alpha": 0.77,
+     "itens": [
+      {
+       "texto": "Complete tasks successfully",
+       "chave": "+",
+       "textoPt": "Concluo as tarefas com sucesso."
+      },
+      {
+       "texto": "Excel in what I do",
+       "chave": "+",
+       "textoPt": "Destaco-me no que faço."
+      },
+      {
+       "texto": "Handle tasks smoothly",
+       "chave": "+",
+       "textoPt": "Lido com as tarefas sem dificuldade."
+      },
+      {
+       "texto": "Know how to get things done",
+       "chave": "+",
+       "textoPt": "Sei como fazer as coisas acontecerem."
+      }
+     ]
+    },
+    {
+     "dominio": "C",
+     "faceta": "C2",
+     "nome": "Ordenação",
+     "alpha": 0.83,
+     "itens": [
+      {
+       "texto": "Like to tidy up",
+       "chave": "+",
+       "textoPt": "Gosto de arrumar."
+      },
+      {
+       "texto": "Often forget to put things back in their proper place",
+       "chave": "-",
+       "textoPt": "Esqueço-me frequentemente de pôr as coisas no seu lugar."
+      },
+      {
+       "texto": "Leave a mess in my room",
+       "chave": "-",
+       "textoPt": "Deixo uma desarrumação no meu quarto."
+      },
+      {
+       "texto": "Leave my belongings around",
+       "chave": "-",
+       "textoPt": "Deixo as minhas coisas espalhadas."
+      }
+     ]
+    },
+    {
+     "dominio": "C",
+     "faceta": "C3",
+     "nome": "Senso de dever",
+     "alpha": 0.67,
+     "itens": [
+      {
+       "texto": "Keep my promises",
+       "chave": "+",
+       "textoPt": "Cumpro as minhas promessas."
+      },
+      {
+       "texto": "Tell the truth",
+       "chave": "+",
+       "textoPt": "Digo a verdade."
+      },
+      {
+       "texto": "Break rules",
+       "chave": "-",
+       "textoPt": "Quebro regras."
+      },
+      {
+       "texto": "Break my promises",
+       "chave": "-",
+       "textoPt": "Quebro as minhas promessas."
+      }
+     ]
+    },
+    {
+     "dominio": "C",
+     "faceta": "C4",
+     "nome": "Esforço de realização",
+     "alpha": 0.79,
+     "itens": [
+      {
+       "texto": "Do more than what's expected of me",
+       "chave": "+",
+       "textoPt": "Faço mais do que esperam de mim."
+      },
+      {
+       "texto": "Work hard",
+       "chave": "+",
+       "textoPt": "Trabalho com afinco."
+      },
+      {
+       "texto": "Put little time and effort into my work",
+       "chave": "-",
+       "textoPt": "Coloco pouco tempo e esforço no meu trabalho."
+      },
+      {
+       "texto": "Do just enough work to get by",
+       "chave": "-",
+       "textoPt": "Faço apenas o suficiente para me safar."
+      }
+     ]
+    },
+    {
+     "dominio": "C",
+     "faceta": "C5",
+     "nome": "Autodisciplina",
+     "alpha": 0.71,
+     "itens": [
+      {
+       "texto": "Am always prepared",
+       "chave": "+",
+       "textoPt": "Estou sempre preparado."
+      },
+      {
+       "texto": "Carry out my plans",
+       "chave": "+",
+       "textoPt": "Levo os meus planos até ao fim."
+      },
+      {
+       "texto": "Waste my time",
+       "chave": "-",
+       "textoPt": "Desperdiço o meu tempo."
+      },
+      {
+       "texto": "Have difficulty starting tasks",
+       "chave": "-",
+       "textoPt": "Tenho dificuldade em começar tarefas."
+      }
+     ]
+    },
+    {
+     "dominio": "C",
+     "faceta": "C6",
+     "nome": "Precaução",
+     "alpha": 0.88,
+     "itens": [
+      {
+       "texto": "Jump into things without thinking",
+       "chave": "-",
+       "textoPt": "Atiro-me de cabeça sem pensar."
+      },
+      {
+       "texto": "Make rash decisions",
+       "chave": "-",
+       "textoPt": "Tomo decisões precipitadas."
+      },
+      {
+       "texto": "Rush into things",
+       "chave": "-",
+       "textoPt": "Precipito-me nas coisas."
+      },
+      {
+       "texto": "Act without thinking",
+       "chave": "-",
+       "textoPt": "Ajo sem pensar."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "IPIP-50",
+   "nome": "IPIP-50",
+   "referencia": "Goldberg, L. R. (1999); Goldberg et al. (2006), Journal of Research in Personality, 40, 84-96. ipip.ori.org",
+   "facetaDe": [
+    {
+     "dominio": "E",
+     "faceta": "IPIP50-E",
+     "nome": "Domínio E",
+     "alpha": null,
+     "itens": [
+      {
+       "texto": "Am the life of the party",
+       "chave": "+",
+       "textoPt": "Sou a vida de uma festa."
+      },
+      {
+       "texto": "Don't talk a lot",
+       "chave": "-",
+       "textoPt": "Não falo muito."
+      },
+      {
+       "texto": "Feel comfortable around people",
+       "chave": "+",
+       "textoPt": "Sinto-me confortavel no meio dos outros."
+      },
+      {
+       "texto": "Keep in the background",
+       "chave": "-",
+       "textoPt": "Prefiro manter-me em segundo plano."
+      },
+      {
+       "texto": "Start conversations",
+       "chave": "+",
+       "textoPt": "Inicio conversas."
+      },
+      {
+       "texto": "Have little to say",
+       "chave": "-",
+       "textoPt": "Tenho pouco para dizer."
+      },
+      {
+       "texto": "Talk to a lot of different people at parties",
+       "chave": "+",
+       "textoPt": "Falo com muitas pessoas diferentes em festas."
+      },
+      {
+       "texto": "Don't like to draw attention to myself",
+       "chave": "-",
+       "textoPt": "Não gosto de chamar a atenção para mim próprio."
+      },
+      {
+       "texto": "Don't mind being the center of attention",
+       "chave": "+",
+       "textoPt": "Não me importo de ser o centro das atenções."
+      },
+      {
+       "texto": "Am quiet around strangers",
+       "chave": "-",
+       "textoPt": "Estou tranquilo na presença de desconhecidos."
+      }
+     ]
+    },
+    {
+     "dominio": "A",
+     "faceta": "IPIP50-A",
+     "nome": "Domínio A",
+     "alpha": null,
+     "itens": [
+      {
+       "texto": "Feel little concern for others",
+       "chave": "-",
+       "textoPt": "Sinto pouca preocupação pelos outros."
+      },
+      {
+       "texto": "Am interested in people",
+       "chave": "+",
+       "textoPt": "Estou interessado nas pessoas."
+      },
+      {
+       "texto": "Insult people",
+       "chave": "-",
+       "textoPt": "Insulto os outros."
+      },
+      {
+       "texto": "Sympathize with others' feelings",
+       "chave": "+",
+       "textoPt": "Simpatizo com os sentimentos dos outros."
+      },
+      {
+       "texto": "Am not interested in other people's problems",
+       "chave": "-",
+       "textoPt": "Não estou interessado nos problemas dos outros."
+      },
+      {
+       "texto": "Have a soft heart",
+       "chave": "+",
+       "textoPt": "Tenho um coração mole."
+      },
+      {
+       "texto": "Am not really interested in others",
+       "chave": "-",
+       "textoPt": "Não estou realmente interessado nos outros."
+      },
+      {
+       "texto": "Take time out for others",
+       "chave": "+",
+       "textoPt": "Dedico tempo a outros."
+      },
+      {
+       "texto": "Feel others' emotions",
+       "chave": "+",
+       "textoPt": "Sinto as emoções dos outros."
+      },
+      {
+       "texto": "Make people feel at ease",
+       "chave": "+",
+       "textoPt": "Faço com que as pessoas se sintam à vontade."
+      }
+     ]
+    },
+    {
+     "dominio": "C",
+     "faceta": "IPIP50-C",
+     "nome": "Domínio C",
+     "alpha": null,
+     "itens": [
+      {
+       "texto": "Am always prepared",
+       "chave": "+",
+       "textoPt": "Estou sempre preparado."
+      },
+      {
+       "texto": "Leave my belongings around",
+       "chave": "-",
+       "textoPt": "Deixo os meus pertences por aí."
+      },
+      {
+       "texto": "Pay attention to details",
+       "chave": "+",
+       "textoPt": "Presto atenção aos detalhes."
+      },
+      {
+       "texto": "Make a mess of things",
+       "chave": "-",
+       "textoPt": "Faço uma confusão com as coisas."
+      },
+      {
+       "texto": "Get chores done right away",
+       "chave": "+",
+       "textoPt": "Realizo as tarefas imediatamente."
+      },
+      {
+       "texto": "Often forget to put things back in their proper place",
+       "chave": "-",
+       "textoPt": "Muitas vezes esqueço-me de colocar as coisas no seu devido lugar."
+      },
+      {
+       "texto": "Like order",
+       "chave": "+",
+       "textoPt": "Gosto de ordem."
+      },
+      {
+       "texto": "Shirk my duties",
+       "chave": "-",
+       "textoPt": "Fujo às minhas obrigações."
+      },
+      {
+       "texto": "Follow a schedule",
+       "chave": "+",
+       "textoPt": "Sigo um planeamento."
+      },
+      {
+       "texto": "Am exacting in my work",
+       "chave": "+",
+       "textoPt": "Sou exigente no meu trabalho."
+      }
+     ]
+    },
+    {
+     "dominio": "N",
+     "faceta": "IPIP50-N",
+     "nome": "Domínio N",
+     "alpha": null,
+     "itens": [
+      {
+       "texto": "Get stressed out easily",
+       "chave": "-",
+       "textoPt": "Fico stressado com facilidade."
+      },
+      {
+       "texto": "Am relaxed most of the time",
+       "chave": "+",
+       "textoPt": "Estou calmo a maior parte do tempo."
+      },
+      {
+       "texto": "Worry about things",
+       "chave": "-",
+       "textoPt": "Preocupo-me com as coisas."
+      },
+      {
+       "texto": "Seldom feel blue",
+       "chave": "+",
+       "textoPt": "Raramente me sinto triste."
+      },
+      {
+       "texto": "Am easily disturbed",
+       "chave": "-",
+       "textoPt": "Sou facilmente perturbado."
+      },
+      {
+       "texto": "Get upset easily",
+       "chave": "-",
+       "textoPt": "Fico preocupado com facilidade."
+      },
+      {
+       "texto": "Change my mood a lot",
+       "chave": "-",
+       "textoPt": "Mudo de humor com frequência."
+      },
+      {
+       "texto": "Have frequent mood swings",
+       "chave": "-",
+       "textoPt": "Tenho mudanças frequentes de humor."
+      },
+      {
+       "texto": "Get irritated easily",
+       "chave": "-",
+       "textoPt": "Irrito-me com facilidade."
+      },
+      {
+       "texto": "Often feel blue",
+       "chave": "-",
+       "textoPt": "Muitas vezes sinto-me triste."
+      }
+     ]
+    },
+    {
+     "dominio": "O",
+     "faceta": "IPIP50-O",
+     "nome": "Domínio O",
+     "alpha": null,
+     "itens": [
+      {
+       "texto": "Have a rich vocabulary",
+       "chave": "+",
+       "textoPt": "Possuo um vocabulário rico."
+      },
+      {
+       "texto": "Have difficulty understanding abstract ideas",
+       "chave": "-",
+       "textoPt": "Tenho dificuldade em entender ideias abstractas."
+      },
+      {
+       "texto": "Have a vivid imagination",
+       "chave": "+",
+       "textoPt": "Tenho uma imaginação vívida."
+      },
+      {
+       "texto": "Am not interested in abstract ideas",
+       "chave": "-",
+       "textoPt": "Não me interesso por ideias abstractas."
+      },
+      {
+       "texto": "Have excellent ideas",
+       "chave": "+",
+       "textoPt": "Tenho excelentes ideias."
+      },
+      {
+       "texto": "Do not have a good imagination",
+       "chave": "-",
+       "textoPt": "Não tenho uma boa imaginação."
+      },
+      {
+       "texto": "Am quick to understand things",
+       "chave": "+",
+       "textoPt": "Sou rápido a compreender as coisas."
+      },
+      {
+       "texto": "Use difficult words",
+       "chave": "+",
+       "textoPt": "Uso palavras difíceis."
+      },
+      {
+       "texto": "Spend time reflecting on things",
+       "chave": "+",
+       "textoPt": "Passo tempo a reflectir sobre as coisas."
+      },
+      {
+       "texto": "Am full of ideas",
+       "chave": "+",
+       "textoPt": "Estou cheio de ideias."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

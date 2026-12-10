@@ -424,3 +424,25 @@ FodyWeavers.xsd
 
 # Official VS Code C# Dev Kit Extension exclusion
 #*.lscache
+
+# ---- especifico deste projeto ----
+
+# capturas de ecra geradas pelo harness de testes (artefactos, nao fonte)
+capturas/
+capturas-wpf/
+*.bmp
+
+# workspace de ferramentas de IA
+.workbuddy-ai/
+
+# restos do prototipo HTML abandonado (o produto e a app WPF)
+package.json
+package-lock.json
+
+# prototipo HTML arquivado: fora do repo enquanto nao houver decisao de remocao
+prototipo-html/
+
+# copia antiga do JSON de instrumentos na raiz (o build usa
+# src/Avaliador.Dominio/Dados/instrumentos.json)
+/instrumentos.json
+*.bak
