@@ -210,6 +210,18 @@ void FluxoCompleto(ShellViewModel shell, string bateriaId, bool facetas, bool co
         var linhas = 0;
         foreach (var g in rvm.Grupos) linhas += g.Facetas.Count;
         Verificar(linhas == 30, $"{bateriaId}: 30 facetas listadas (tem {linhas})");
+
+        // substancia: dois niveis de leitura (chamada curta + leitura completa)
+        Verificar(rvm.Dominios.All(d => !string.IsNullOrWhiteSpace(d.Chamada)),
+            $"{bateriaId}: chamada curta presente em todos os dominios");
+        Verificar(rvm.Dominios.All(d => d.Texto.Length > d.Chamada.Length + 80),
+            $"{bateriaId}: leitura completa do dominio e substancial (nao e uma linha)");
+        Verificar(rvm.Grupos.All(g => g.Texto.Length > 80),
+            $"{bateriaId}: leitura completa do dominio dentro do grupo de facetas");
+        Verificar(rvm.Grupos.All(g => g.Facetas.All(f => f.Texto.Length > 30)),
+            $"{bateriaId}: leitura substancial em cada faceta");
+        Verificar(Textos(rroot).Any(t => t.Contains("Leitura completa")),
+            $"{bateriaId}: seccao 'Leitura completa' presente");
     }
     else
     {
@@ -472,6 +484,11 @@ void CapturarEcreas(ShellViewModel shell, ServicoAvaliador servico)
     var relatorio = new RelatorioView { DataContext = shell.VistaAtual };
     Hospedar(relatorio);
     Capturar(Path.Combine(pasta, "6_relatorio.png"), relatorio, 1080, 780);
+
+    // leitura completa: abre o primeiro grupo de facetas para revisar a substancia
+    var grupo = Visuais<Expander>(Raiz()).FirstOrDefault();
+    if (grupo is not null) grupo.IsExpanded = true;
+    Capturar(Path.Combine(pasta, "7_leitura_completa.png"), relatorio, 1080, 1180);
 
     Console.WriteLine($"capturas em: {pasta}");
 }

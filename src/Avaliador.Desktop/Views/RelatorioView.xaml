@@ -204,7 +204,7 @@
                                                     </Border.Width>
                                                 </Border>
                                             </Grid>
-                                            <TextBlock Text="{Binding Texto}" Style="{StaticResource TextoCorpo}"
+                                            <TextBlock Text="{Binding Chamada}" Style="{StaticResource TextoCorpo}"
                                                        Margin="0,5,0,0" LineHeight="17" FontSize="12"/>
                                             <TextBlock Text="{Binding Extra}" Style="{StaticResource TextoSutil}"
                                                        Margin="0,3,0,0"/>
@@ -256,18 +256,33 @@
                 </StackPanel>
             </Border>
 
-            <!-- detalhe completo das facetas (fechado por omissao) -->
-            <TextBlock Text="Detalhe completo por faceta" Style="{StaticResource TextoSecao}" Margin="6,12,0,12"
+            <!-- leitura completa: dominio + facetas (fechado por omissao) -->
+            <TextBlock Text="Leitura completa" Style="{StaticResource TextoSecao}" Margin="6,12,0,2"
+                       Visibility="{Binding TemFacetas, Converter={StaticResource VisivelSeVerdadeiro}}"/>
+            <TextBlock Text="Abra cada dominio para a leitura completa e o detalhe das suas 6 facetas."
+                       Style="{StaticResource TextoSutil}" Margin="6,0,0,12"
                        Visibility="{Binding TemFacetas, Converter={StaticResource VisivelSeVerdadeiro}}"/>
             <ItemsControl ItemsSource="{Binding Grupos}" Visibility="{Binding TemFacetas, Converter={StaticResource VisivelSeVerdadeiro}}">
                 <ItemsControl.ItemTemplate>
                     <DataTemplate>
                         <Expander IsExpanded="False" Margin="0,0,0,10" Background="{StaticResource PincelCartao}">
                             <Expander.Header>
-                                <TextBlock Text="{Binding Dominio}" FontSize="14" FontWeight="SemiBold"
-                                           Foreground="{StaticResource PincelTexto}"/>
+                                <Grid>
+                                    <TextBlock Text="{Binding Dominio}" FontSize="14" FontWeight="SemiBold"
+                                               Foreground="{StaticResource PincelTexto}" VerticalAlignment="Center"/>
+                                    <TextBlock VerticalAlignment="Center" HorizontalAlignment="Right"
+                                               Style="{StaticResource TextoSutil}">
+                                        <Run Text="{Binding Nota, Mode=OneWay}"/>
+                                        <Run Text="/100"/>
+                                    </TextBlock>
+                                </Grid>
                             </Expander.Header>
-                            <ItemsControl ItemsSource="{Binding Facetas}" Margin="14,8,0,0">
+                            <StackPanel>
+                                <!-- leitura completa do dominio: a substancia do relatorio -->
+                                <TextBlock Text="{Binding Texto}" Style="{StaticResource TextoCorpo}"
+                                           FontSize="12" LineHeight="18" Margin="0,2,0,18"
+                                           TextWrapping="Wrap"/>
+                                <ItemsControl ItemsSource="{Binding Facetas}" Margin="14,0,0,0">
                                 <ItemsControl.ItemTemplate>
                                     <DataTemplate>
                                         <StackPanel Margin="0,0,0,14">
@@ -301,6 +316,7 @@
                                     </ItemsPanelTemplate>
                                 </ItemsControl.ItemsPanel>
                             </ItemsControl>
+                            </StackPanel>
                         </Expander>
                     </DataTemplate>
                 </ItemsControl.ItemTemplate>

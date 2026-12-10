@@ -13,6 +13,9 @@ public sealed class LinhaRelatorio
     public required int Percentil { get; init; }
     public double? Alpha { get; init; }
     public required string Texto { get; init; }
+
+    /// <summary>Chamada de uma linha (para as duas metades do relatorio).</summary>
+    public required string Chamada { get; init; }
     public string? Extra { get; init; }
     public bool EhDominio { get; init; }
 }
@@ -54,6 +57,7 @@ public static class GeradorRelatorio
                 Percentil = d.Percentil,
                 Alpha = null,
                 Texto = Textos.Dominio(d.DominioId, d.Faixa),
+                Chamada = Textos.ChamadaDominio(d.DominioId, d.Faixa),
                 Extra = d.Divergencia is { } div
                     ? $"Convergência entre baterias: diferença de {div} pontos"
                     : null,
@@ -74,6 +78,7 @@ public static class GeradorRelatorio
                 Percentil = e.Percentil,
                 Alpha = e.Alpha,
                 Texto = Textos.Faceta(e.EscalaId, e.Faixa),
+                Chamada = Textos.ChamadaFaceta(e.EscalaId, e.Faixa),
                 EhDominio = false
             })
             .ToList();

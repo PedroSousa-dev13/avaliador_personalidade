@@ -19,6 +19,7 @@ public sealed class LinhaDominioVm
     public required string Faixa { get; init; }
     public required int Percentil { get; init; }
     public required string Texto { get; init; }
+    public required string Chamada { get; init; }
     public string? Extra { get; init; }
 }
 
@@ -30,6 +31,7 @@ public sealed class LinhaFacetaVm
     public required string Faixa { get; init; }
     public required int Percentil { get; init; }
     public required string Texto { get; init; }
+    public required string Chamada { get; init; }
     public string? Alpha { get; init; }
 }
 
@@ -37,6 +39,12 @@ public sealed class LinhaFacetaVm
 public sealed class GrupoFacetasVm
 {
     public required string Dominio { get; init; }
+    public required int Nota { get; init; }
+    public required string Faixa { get; init; }
+    public required string Chamada { get; init; }
+
+    /// <summary>Leitura completa do dominio, no topo do grupo de facetas.</summary>
+    public required string Texto { get; init; }
     public ObservableCollection<LinhaFacetaVm> Facetas { get; } = new();
 }
 
@@ -66,6 +74,7 @@ public sealed class RelatorioViewModel : BaseObservavel
                 Faixa = d.Faixa,
                 Percentil = d.Percentil,
                 Texto = d.Texto,
+                Chamada = d.Chamada,
                 Extra = d.Extra
             }));
 
@@ -102,9 +111,14 @@ public sealed class RelatorioViewModel : BaseObservavel
             .OrderBy(g => ordemDominios.IndexOf(g.Key));
         foreach (var g in grupos)
         {
+            var dominio = relatorio.Dominios.FirstOrDefault(d => d.DominioId == g.Key);
             var grupo = new GrupoFacetasVm
             {
-                Dominio = nomeDominios.TryGetValue(g.Key, out var nome) ? nome : g.Key
+                Dominio = nomeDominios.TryGetValue(g.Key, out var nome) ? nome : g.Key,
+                Nota = dominio?.Nota ?? 0,
+                Faixa = dominio?.Faixa ?? "média",
+                Chamada = dominio?.Chamada ?? "",
+                Texto = dominio?.Texto ?? ""
             };
             foreach (var f in g)
             {
@@ -115,6 +129,7 @@ public sealed class RelatorioViewModel : BaseObservavel
                     Faixa = f.Faixa,
                     Percentil = f.Percentil,
                     Texto = f.Texto,
+                    Chamada = f.Chamada,
                     Alpha = f.Alpha is { } a ? $"α = {a:F2}" : null
                 });
             }
@@ -143,6 +158,7 @@ public sealed class RelatorioViewModel : BaseObservavel
                 Faixa = f.Faixa,
                 Percentil = f.Percentil,
                 Texto = f.Texto,
+                Chamada = f.Chamada,
                 Alpha = f.Alpha is { } a ? $"α = {a:F2}" : null
             });
         }
