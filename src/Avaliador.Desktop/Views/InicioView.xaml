@@ -40,14 +40,14 @@
                     Visibility="{Binding TemSessaoAnterior, Converter={StaticResource VisivelSeVerdadeiro}}">
                 <Grid Margin="0,0,220,0">
                     <StackPanel VerticalAlignment="Center">
-                        <TextBlock Text="Questionario a meio" FontWeight="SemiBold" FontSize="13.5"/>
+                        <TextBlock Text="Questionário a meio" FontWeight="SemiBold" FontSize="13.5"/>
                         <TextBlock Margin="0,3,0,0">
                             <TextBlock.Style>
                                 <Style TargetType="TextBlock" BasedOn="{StaticResource TextoSutil}">
                                     <Setter Property="Text" Value="{Binding ResumoSessao}"/>
                                     <Style.Triggers>
                                         <DataTrigger Binding="{Binding ResumoSessao}" Value="{x:Null}">
-                                            <Setter Property="Text" Value="Voce comecou um questionario e nao terminou. Pode continuar de onde parou."/>
+                                            <Setter Property="Text" Value="Você começou um questionário e não terminou. Pode continuar de onde parou."/>
                                         </DataTrigger>
                                     </Style.Triggers>
                                 </Style>
@@ -63,7 +63,7 @@
             </Border>
 
             <!-- baterias -->
-            <TextBlock Text="Escolha o questionario" Style="{StaticResource TextoSecao}" Margin="0,8,0,14"/>
+            <TextBlock Text="Escolha o questionário" Style="{StaticResource TextoSecao}" Margin="0,8,0,14"/>
             <ItemsControl ItemsSource="{Binding Baterias}">
                 <ItemsControl.ItemsPanel>
                     <ItemsPanelTemplate>
@@ -99,7 +99,7 @@
                                     <TextBlock Text="{Binding Resumo}" Style="{StaticResource TextoSutil}"
                                                Margin="0,16,0,0" LineHeight="18"/>
                                 </StackPanel>
-                                <Button Grid.Row="2" Content="Iniciar questionario →"
+                                <Button Grid.Row="2" Content="Iniciar questionário →"
                                         Style="{StaticResource BotaoPrimario}"
                                         HorizontalAlignment="Stretch"
                                         Margin="18,18,18,18"
@@ -135,7 +135,7 @@
             <!-- nota metodologica (recolhivel) -->
             <Expander IsExpanded="False" Margin="0,0,0,12">
                 <Expander.Header>
-                    <TextBlock Text="Leia antes: o que este teste pode e nao pode dizer"
+                    <TextBlock Text="Leia antes: o que este teste pode e não pode dizer"
                                Style="{StaticResource TextoSecao}" Margin="0,0,0,4"/>
                 </Expander.Header>
                 <Border Style="{StaticResource Cartao}">
@@ -146,7 +146,7 @@
             <!-- referencias (recolhivel) -->
             <Expander IsExpanded="False" Margin="0,0,0,12">
                 <Expander.Header>
-                    <TextBlock Text="Referencias cientificas" Style="{StaticResource TextoSecao}" Margin="0,0,0,4"/>
+                    <TextBlock Text="Referências científicas" Style="{StaticResource TextoSecao}" Margin="0,0,0,4"/>
                 </Expander.Header>
                 <Border Style="{StaticResource Cartao}">
                 <ItemsControl ItemsSource="{Binding Referencias}">

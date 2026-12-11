@@ -18,9 +18,9 @@ public sealed class OpcaoBateria
         Instrumento = bateria.InstrumentoId;
         Resumo = bateria.Id switch
         {
-            "Rapido" => "50 frases, 5 dominios. Traducao oficial em portugues. O retrato geral do seu perfil.",
-            "Completo" => "120 frases, 30 facetas (6 por dominio). O detalhe fino de cada traco.",
-            _ => bateria.Nota ?? "As duas baterias combinadas: mede cada dominio duas vezes e compara a convergencia."
+            "Rapido" => "50 frases, 5 domínios. Tradução oficial em português. O retrato geral do seu perfil.",
+            "Completo" => "120 frases, 30 facetas (6 por domínio). O detalhe fino de cada traço.",
+            _ => bateria.Nota ?? "As duas baterias combinadas: mede cada domínio duas vezes e compara a convergência."
         };
         EtiquetaTempo = $"~{bateria.Minutos} min";
         EtiquetaItens = $"{bateria.TotalItens} frases";
@@ -72,14 +72,14 @@ public sealed class InicioViewModel : BaseObservavel
 
     public string Titulo => "Avaliador de Personalidade";
     public string Subtitulo =>
-        "Instrumentos cientificos de dominio publico (IPIP, modelo Big Five). " +
-        "Responda com sinceridade: nao ha respostas certas ou erradas.";
+        "Instrumentos científicos de domínio público (IPIP, modelo Big Five). " +
+        "Responda com sinceridade: não há respostas certas ou erradas.";
 
     public ObservableCollection<string> Dicas { get; } = new()
     {
-        "Cada frase descreve uma tendencia geral, nao um comportamento absoluto.",
-        "Responda pelo que costuma ser verdade para voce, nao so pelo dia de hoje.",
-        "A ordem das frases mistura tracos e frases invertidas: resposta no automatico nao funciona.",
+        "Cada frase descreve uma tendência geral, não um comportamento absoluto.",
+        "Responda pelo que costuma ser verdade para si, não só pelo dia de hoje.",
+        "A ordem das frases mistura traços e frases invertidas: resposta no automático não funciona.",
         "Pode parar a meio: o progresso fica salvo e continua depois de onde parou."
     };
 

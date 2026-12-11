@@ -126,8 +126,8 @@ public sealed class QuestionarioViewModel : BaseObservavel
     public bool ProgressoGuardado => _sessao.Respondidas > 0;
 
     public string DicaPainel => PainelVisivel
-        ? "Perfil sendo formado com as respostas ate agora — pode mudar nas proximas frases."
-        : $"O perfil em tempo real aparece apos {MinimoParaPainel} respostas.";
+        ? "Perfil sendo formado com as respostas até agora — pode mudar nas próximas frases."
+        : $"O perfil em tempo real aparece após {MinimoParaPainel} respostas.";
 
     public Comando ComandoAnterior => new(_ =>
     {

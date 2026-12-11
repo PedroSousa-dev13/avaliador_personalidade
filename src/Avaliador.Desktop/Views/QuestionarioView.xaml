@@ -163,7 +163,7 @@
 
             <!-- escala de resposta -->
             <Grid Grid.Row="3" Margin="2,6,0,14">
-                <TextBlock Text="O quanto esta frase te descreve?"
+                <TextBlock Text="O quanto é que esta frase te descreve?"
                            Style="{StaticResource TextoSecao}" VerticalAlignment="Center"/>
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
                     <TextBlock Text="atalhos" Style="{StaticResource TextoSutil}"
@@ -246,10 +246,10 @@
                         IsEnabled="{Binding TemAnterior}"
                         Command="{Binding ComandoAnterior}"/>
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
-                    <TextBlock Text="responda com sinceridade — nao ha respostas certas ou erradas"
+                    <TextBlock Text="responda com sinceridade — não há respostas certas ou erradas"
                                Style="{StaticResource TextoSutil}" VerticalAlignment="Center"/>
                 </StackPanel>
-                <Button Content="Proxima →"
+                <Button Content="Próxima →"
                         Style="{StaticResource BotaoFantasma}"
                         HorizontalAlignment="Right"
                         IsEnabled="{Binding EhUltimo, Converter={StaticResource ActivadoSeFalso}}"
@@ -261,7 +261,7 @@
                 <StackPanel Orientation="Horizontal">
                     <Ellipse Width="8" Height="8" Fill="{StaticResource PincelAcento}"
                              VerticalAlignment="Top" Margin="0,6,12,0"/>
-                    <TextBlock Text="A ordem mistura frases diretas e invertidas de proposito: responder no automatico distorce o resultado. Pode parar a meio — o progresso fica salvo."
+                    <TextBlock Text="A ordem mistura frases direitas e invertidas de propósito: responder no automático distorce o resultado. Pode parar a meio — o progresso fica salvo."
                                Style="{StaticResource TextoCorpo}" FontSize="12.5" LineHeight="19"/>
                 </StackPanel>
             </Border>
@@ -272,7 +272,7 @@
             <StackPanel>
                 <Border Width="34" Height="4" CornerRadius="2"
                         Background="{StaticResource PincelAcento}" HorizontalAlignment="Left" Margin="0,2,0,10"/>
-                <TextBlock Text="Perfil em formacao" Style="{StaticResource TextoSecao}" Margin="0,0,0,6"/>
+                <TextBlock Text="Perfil em formação" Style="{StaticResource TextoSecao}" Margin="0,0,0,6"/>
 
                 <!-- estado vazio: limpo, sem nota crua -->
                 <StackPanel Visibility="{Binding PainelVisivel, Converter={StaticResource VisivelSeFalso}}"
@@ -333,7 +333,7 @@
                     <TextBlock Style="{StaticResource TextoSutil}"
                                TextWrapping="Wrap"
                                Margin="0,10,0,0"
-                               Text="* Dominios com menos de metade das frases respondidas. O percentil e ilustrativo (media 50)."/>
+                               Text="* Domínios com menos de metade das frases respondidas. O percentil é ilustrativo (média 50)."/>
                 </StackPanel>
             </StackPanel>
         </Border>

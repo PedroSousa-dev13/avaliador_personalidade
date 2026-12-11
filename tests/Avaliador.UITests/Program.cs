@@ -97,7 +97,7 @@ void TestarEcraInicial()
         "inicio: InicioView resolvido pelo DataTemplate");
     var textos = Textos(root);
     Verificar(textos.Any(t => t.Contains("Avaliador de Personalidade")), "inicio: titulo");
-    Verificar(textos.Any(t => t.Contains("Instrumentos cientificos")), "inicio: subtitulo");
+    Verificar(textos.Any(t => t.Contains("Instrumentos científicos")), "inicio: subtitulo");
     Verificar(textos.Any(t => t.Contains("Rápido (IPIP-50)")), "inicio: bateria Rapido");
     Verificar(textos.Any(t => t.Contains("Completo (IPIP-NEO-120)")), "inicio: batteria Completo");
     Verificar(textos.Any(t => t.Contains("Completo + Rápido")), "inicio: bateria Ambas");
@@ -108,12 +108,13 @@ void TestarEcraInicial()
     var expanders = Visuais<Expander>(root).ToList();
     Verificar(expanders.Count == 2, $"inicio: 2 seccoes recolhiveis (tem {expanders.Count})");
     foreach (var exp in expanders) exp.IsExpanded = true;
+    _raizFonte!.UpdateLayout();
     var textosAbertos = Textos(root);
     Verificar(textosAbertos.Count(t => t.Contains("ipip.ori.org")) == 2, "inicio: 2 referencias (expandidas)");
     Verificar(textosAbertos.Any(t => t.Contains("confiabilidade")), "inicio: aviso metodologico (expandido)");
 
     var botoes = Visuais<Button>(root)
-        .Count(b => b.Content is string s && s.Contains("Iniciar questionario"));
+        .Count(b => b.Content is string s && s.Contains("Iniciar questionário"));
     Verificar(botoes == 3, $"inicio: 3 botoes de inicio (tem {botoes})");
 
     // barra de titulo propria (WindowChrome)
@@ -180,9 +181,9 @@ void FluxoCompleto(ShellViewModel shell, string bateriaId, bool facetas, bool co
     Verificar(radar is not null && radar!.Pontos is not null && radar.Pontos.Count() == 5,
         $"{bateriaId}: radar com 5 pontos");
     Verificar(rvm.Dominios.Count == 5, $"{bateriaId}: 5 cartoes de dominio");
-    Verificar(Textos(rroot).Any(t => t.Contains("Seu relatorio de personalidade")),
+    Verificar(Textos(rroot).Any(t => t.Contains("Seu relatório de personalidade")),
         $"{bateriaId}: titulo do relatorio");
-    Verificar(Textos(rroot).Any(t => t.Contains("Indice de confianca")),
+    Verificar(Textos(rroot).Any(t => t.Contains("Índice de confiança")),
         $"{bateriaId}: bloco de confianca");
     Verificar(Textos(rroot).Any(t => t.Contains("percentil ilustrativo")),
         $"{bateriaId}: nota de percentil no relatorio");
@@ -320,7 +321,7 @@ void TestarRespostaRepetidaPorClique(ShellViewModel shell)
             "clique: 'Anterior' desativado na primeira pergunta");
         Verificar(menu is not null && menu.IsEnabled == true,
                 "clique: botao 'Menu' no topo sempre disponivel");
-            var proxima = Visuais<Button>(Raiz()).FirstOrDefault(b => b.Content is string s && s.Contains("Proxima"));
+            var proxima = Visuais<Button>(Raiz()).FirstOrDefault(b => b.Content is string s && s.Contains("Próxima"));
             Verificar(proxima is not null && proxima.Visibility == Visibility.Visible && proxima.IsEnabled == true,
                 "clique: 'Proxima' visivel e ativo na primeira pergunta");
 

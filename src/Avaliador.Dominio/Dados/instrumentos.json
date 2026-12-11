@@ -1,5 +1,5 @@
 {
- "$schema": "instrumentos IPIP (dominio publico) - fonte ipip.ori.org",
+ "$schema": "instrumentos IPIP (domínio público) - fonte ipip.ori.org",
  "baterias": [
   {
    "id": "Rapido",
@@ -42,7 +42,7 @@
     "O"
    ],
    "facetas": true,
-   "nota": "Itens partilhados sao perguntados uma vez e pontuados nas duas baterias; a convergencia entre as duas medicoes de cada dominio entra no relatorio."
+   "nota": "Itens partilhados são perguntados uma vez e pontuados nas duas baterias; a convergência entre as duas medições de cada domínio entra no relatório."
   }
  ],
  "dominios": {

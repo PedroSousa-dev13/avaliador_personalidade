@@ -74,7 +74,7 @@
             <!-- cabecalho -->
             <Border Width="46" Height="5" CornerRadius="3" Background="{StaticResource PincelAcento}"
                     HorizontalAlignment="Left" Margin="0,2,0,16"/>
-            <TextBlock Text="Seu relatorio de personalidade" Style="{StaticResource TextoTitulo}"/>
+            <TextBlock Text="Seu relatório de personalidade" Style="{StaticResource TextoTitulo}"/>
             <TextBlock Text="{Binding FichaTeste}" Style="{StaticResource TextoSutil}" Margin="0,8,0,0"/>
 
             <!-- indice de confianca: metadado do teste, por isso fica no cabecalho -->
@@ -87,7 +87,7 @@
                 </Grid.ColumnDefinitions>
                 <Border Grid.Column="0" Style="{StaticResource ChipFaixa}">
                     <TextBlock Style="{StaticResource ChipFaixaTexto}"
-                               Text="Indice de confianca"/>
+                               Text="Índice de confiança"/>
                 </Border>
                 <Border Grid.Column="1" Style="{StaticResource ChipFaixa}" Background="{StaticResource PincelTrilha}"
                         Margin="0,0,10,0" Padding="7,3" HorizontalAlignment="Left">
@@ -122,11 +122,11 @@
                     <!-- radar -->
                     <Border Style="{StaticResource CartaoElevado}" Margin="0,0,0,12" Padding="16,14">
                         <StackPanel>
-                            <TextBlock Text="Os 5 grandes dominios" Style="{StaticResource TextoSecao}" Margin="2,0,0,4"/>
+                            <TextBlock Text="Os 5 grandes domínios" Style="{StaticResource TextoSecao}" Margin="2,0,0,4"/>
                             <controles:RadarCincoDominios Pontos="{Binding Radar}"
                                                                                 Width="214" Height="214"
                                                                                 HorizontalAlignment="Center"/>
-                            <TextBlock Text="Escala 0-100; 50 e a media da populacao de referencia."
+                            <TextBlock Text="Escala 0–100; 50 é a média da população de referência."
                                        Style="{StaticResource TextoSutil}" HorizontalAlignment="Center"/>
                         </StackPanel>
                     </Border>
@@ -134,7 +134,7 @@
                     <!-- notas por dominio, lista compacta -->
                     <Border Style="{StaticResource CartaoElevado}" Margin="0,0,0,12" Padding="18,16">
                         <StackPanel>
-                            <TextBlock Text="Notas por dominio" Style="{StaticResource TextoSecao}" Margin="2,0,0,14"/>
+                            <TextBlock Text="Notas por domínio" Style="{StaticResource TextoSecao}" Margin="2,0,0,14"/>
                             <ItemsControl ItemsSource="{Binding Dominios}">
                                 <ItemsControl.ItemTemplate>
                                     <DataTemplate>
@@ -183,7 +183,7 @@
                     <!-- leitura dos 5 dominios -->
                     <Border Style="{StaticResource CartaoElevado}" Margin="0,0,0,12" Padding="18,16">
                         <StackPanel>
-                            <TextBlock Text="O que cada dominio diz de si" Style="{StaticResource TextoSecao}" Margin="2,0,0,14"/>
+                            <TextBlock Text="O que cada domínio diz de si" Style="{StaticResource TextoSecao}" Margin="2,0,0,14"/>
                             <ItemsControl ItemsSource="{Binding Dominios}">
                                 <ItemsControl.ItemTemplate>
                                     <DataTemplate>
@@ -251,7 +251,7 @@
                     Margin="0,14,0,0"
                     Visibility="{Binding TemConvergencia, Converter={StaticResource VisivelSeVerdadeiro}}">
                 <StackPanel>
-                    <TextBlock Text="Convergencia entre as duas baterias" Style="{StaticResource TextoSecao}"/>
+                    <TextBlock Text="Convergência entre as duas baterias" Style="{StaticResource TextoSecao}"/>
                     <TextBlock Text="{Binding ConvergenciaTexto}" Style="{StaticResource TextoCorpo}" Margin="0,6,0,0"/>
                 </StackPanel>
             </Border>
@@ -259,7 +259,7 @@
             <!-- leitura completa: dominio + facetas (fechado por omissao) -->
             <TextBlock Text="Leitura completa" Style="{StaticResource TextoSecao}" Margin="6,12,0,2"
                        Visibility="{Binding TemFacetas, Converter={StaticResource VisivelSeVerdadeiro}}"/>
-            <TextBlock Text="Abra cada dominio para a leitura completa e o detalhe das suas 6 facetas."
+            <TextBlock Text="Abra cada domínio para a leitura completa e o detalhe das suas 6 facetas."
                        Style="{StaticResource TextoSutil}" Margin="6,0,0,12"
                        Visibility="{Binding TemFacetas, Converter={StaticResource VisivelSeVerdadeiro}}"/>
             <ItemsControl ItemsSource="{Binding Grupos}" Visibility="{Binding TemFacetas, Converter={StaticResource VisivelSeVerdadeiro}}">
@@ -336,7 +336,7 @@
                 </Border>
                 <Border Grid.Column="1" Style="{StaticResource Cartao}">
                     <StackPanel>
-                        <TextBlock Text="Referencias cientificas" Style="{StaticResource TextoSecao}"/>
+                        <TextBlock Text="Referências científicas" Style="{StaticResource TextoSecao}"/>
                         <ItemsControl ItemsSource="{Binding Referencias}" Margin="0,8,0,0">
                             <ItemsControl.ItemTemplate>
                                 <DataTemplate>
